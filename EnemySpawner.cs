@@ -1,36 +1,14 @@
 using UnityEngine;
-using System.Collections;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject enemyPrefab;
-    [SerializeField] private Transform[] spawnPoints;
-    [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private Enemy enemyPrefab;
+    [SerializeField] private Transform directionPoint;
 
-    private void Start()
+    public void SpawnEnemy()
     {
-        StartCoroutine(SpawnRoutine());
-    }
-
-    private IEnumerator SpawnRoutine()
-    {
-        while (true)
-        {
-            SpawnEnemy();
-            yield return new WaitForSeconds(spawnInterval);
-        }
-    }
-
-    private void SpawnEnemy()
-    {
-        Transform spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
-        
-        GameObject enemy = Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
-        
-        EnemyMovement movement = enemy.GetComponent<EnemyMovement>();
-        if (movement != null)
-        {
-            movement.SetDirection(spawnPoint.forward);
-        }
+        var enemy = Instantiate(enemyPrefab, transform.position, Quaternion.identity);
+        Vector3 direction = (directionPoint.position - transform.position).normalized;
+        enemy.Init(direction);
     }
 }
